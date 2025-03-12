@@ -1,0 +1,53 @@
+!!! 5
+%html
+  %head
+    %title Milkshake House
+    = csrf_meta_tags
+    = csp_meta_tag
+    = stylesheet_link_tag "application", media: "all"
+    = javascript_importmap_tags
+  %body
+    .main-header
+      .navbar
+        .logo-container
+          = link_to image_tag("logo.png", alt: "Milkshake House Logo", class: "logo-img"), root_path
+          %span.brand-name.font-effect-neon Milkshake House
+        .header-title
+          %h2 Discover Your Perfect Milkshake – Creamy, Delicious & Irresistible!
+        %ul.nav-links
+          %li= link_to "Home", root_path
+          %li= link_to "About", "#"
+          %li= link_to "Service", "#"
+          %li= link_to "Blog", "#"
+          %li= link_to "Contact", "#"
+          %li= link_to "Create", new_milkshake_path, data: { turbo_frame: "_top" }
+  = form_with url: milkshakes_path, method: :get, html: { class: "filters-container", data: { controller: "filters"} } do
+    .filter-group
+      %label(for="category-filter") Category
+      %select#category-filter{name: "category", data: { filters_target: "category", action: "change->filters#submit" } }
+        %option{ value: "all", selected: true } All
+        - @categories.each do |category|
+          %option{ value: category[1] }= category[0]
+      %label(for="vegetarial-filter") Vegan
+      %select#vegetarial-filter{name: "vegetarian", data: { filters_target: "vegetarian", action: "change->filters#submit" } }
+        %option{ value: "", selected: true } All
+        %option{ value: "yes" } Yes
+        %option{ value: "no" } No
+    .price-filter
+      %label(for="price-filter") Max price
+      %span $0
+      .slider-container
+        %span.price-tooltip{ data: { filters_target: "tooltip" }}
+        %input.price-slider{ type: "range", min: "0", max: "100", value: "50", name: "price", id: "price-filter",
+         data: { filters_target: "price", action: "mousedown->filters#startDrag mouseup->filters#stopDrag change->filters#submit" } }
+      %span $100
+  = turbo_frame_tag "menu" do
+    - if @menu_items.empty?
+      .no-milkshakes-container
+        .no-milkshakes-content
+          .no-milkshakes-image-wrapper
+            = image_tag "no_milkshakes.png", class: "no-milkshakes-image"
+          .no-milkshakes-text
+            %p No milkshakes available 😭
+    -else
+      = render "milkshakes/milkshake", menu_items: @menu_items

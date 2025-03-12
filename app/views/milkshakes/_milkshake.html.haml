@@ -1,0 +1,16 @@
+.menu-container
+  - menu_items.each do |milkshake|
+    .menu-item
+      - if milkshake.image.attached?
+        = image_tag milkshake.image, class: "menu-image"
+      - else
+        = image_tag "placeholder.png", class: "menu-image"
+      %div
+        .menu-title= milkshake.name
+      %div
+        .menu-category= milkshake.category
+      %div
+        .menu-price= "$#{milkshake.price}"
+      %div
+        .menu-vegan{ class: milkshake.vegetarian ? "vegan-true" : "vegan-false" }
+        = milkshake.vegetarian ? "Vegan 🌱" : "Non-Vegan 🍦"

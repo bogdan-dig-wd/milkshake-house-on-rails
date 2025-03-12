@@ -1,0 +1,111 @@
+$filter-bg: #f5f5f5;
+$filter-text: #333;
+$primary-color: #FF6B9A;
+$slider-track: #FFA50e;
+$slider-thumb: #FF6B9A;
+
+.filters-container {
+  background: $filter-bg;
+  padding: 20px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 0;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  position: relative;
+  z-index: 10;
+
+  .filter-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    select {
+      background: transparent;
+      border: none;
+      font-size: 1rem;
+      font-weight: bold;
+      color: $filter-text;
+      cursor: pointer;
+      padding: 5px 10px;
+      border-radius: 5px;
+      outline: none;
+      transition: all 0.3s;
+
+      &:hover {
+        color: $primary-color;
+      }
+    }
+  }
+
+  .price-filter {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-right: 80px;
+    font-size: 1rem;
+    font-weight: bold;
+    color: $filter-text;
+    position: relative;
+
+    .slider-container {
+      position: relative;
+      display: inline-block;
+      width: 200px;
+
+      .price-tooltip {
+        position: absolute;
+        top: -40px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: $primary-color;
+        color: white;
+        font-size: 0.75rem;
+        padding: 5px 8px;
+        border-radius: 10px 10px 50% 50%;
+        white-space: nowrap;
+        opacity: 1;
+        transition: opacity 0.2s ease-in-out, left 0.1s linear;
+        pointer-events: none;
+
+        &::after {
+          content: "";
+          position: absolute;
+          top: 100%;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 10px;
+          height: 10px;
+          background: $primary-color;
+          clip-path: polygon(50% 100%, 0 0, 100% 0);
+        }
+      }
+
+      .price-slider {
+        width: 100%;
+        -webkit-appearance: none;
+        appearance: none;
+        height: 5px;
+        background: $slider-track;
+        border-radius: 5px;
+        outline: none;
+        transition: all 0.3s ease;
+
+        &::-webkit-slider-thumb {
+          -webkit-appearance: none;
+          appearance: none;
+          width: 15px;
+          height: 15px;
+          background: $slider-thumb;
+          border-radius: 50%;
+          cursor: pointer;
+          box-shadow: 0px 0px 10px rgba(255, 107, 154, 0.5);
+          position: relative;
+        }
+      }
+    }
+  }
+}

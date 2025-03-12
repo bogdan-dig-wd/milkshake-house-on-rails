@@ -6,6 +6,9 @@ gem "rails", "~> 8.0.1"
 gem "sqlite3", ">= 2.1"
 # Use the Puma web server [https://github.com/puma/puma]
 gem "puma", ">= 5.0"
+gem "haml", "~> 6.3.0"
+gem "haml-rails", "~> 2.1.0"
+
 # Build JSON APIs with ease [https://github.com/rails/jbuilder]
 # gem "jbuilder"
 
@@ -25,6 +28,8 @@ gem "bootsnap", require: false
 
 # Deploy this application anywhere as a Docker container [https://kamal-deploy.org]
 gem "kamal", require: false
+gem "turbo-rails"
+gem "stimulus-rails"
 
 # Add HTTP asset caching/compression and X-Sendfile acceleration to Puma [https://github.com/basecamp/thruster/]
 gem "thruster", require: false
@@ -47,3 +52,7 @@ group :development, :test do
 end
 
 
+
+gem "sassc-rails", "~> 2.1"
+
+gem "importmap-rails", "~> 2.1"

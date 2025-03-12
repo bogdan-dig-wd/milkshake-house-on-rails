@@ -1,0 +1,26 @@
+%h2 Create a new milkshake
+= link_to "Back to menu", milkshakes_path, class: "btn btn-secondary"
+
+= form_with model: @milkshake, url: milkshakes_path, method: :post, local: false, data: { turbo_frame: "menu" } do |f|
+  .form-group
+    = f.label :name, "Milkshake Name"
+    = f.text_field :name, class: "form-control", required: true
+
+  .form-group
+    = f.label :category, "Category"
+    = f.select :category, options_for_select(@categories), { prompt: "Select Category" }, class: "form-control"
+
+  .form-group
+    = f.label :price, "Price ($)"
+    = f.number_field :price, step: "0.01", class: "form-control", required: true
+
+  .form-group
+    = f.label :vegan, "Is it Vegan?"
+    = f.select :vegan, options_for_select([["Yes", true], ["No", false]]), {}, class: "form-control"
+
+  .form-group
+    = f.label :image, "Upload Image"
+    = f.file_field :image, class: "form-control"
+
+  .form-actions
+    = f.submit "Create Milkshake", class: "btn btn-primary"
